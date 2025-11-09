@@ -1,0 +1,447 @@
+:root {
+    --muted: #9aa6b2;
+    --container: 1200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #111111ef;
+    color: #fff;
+    min-height: 200vh;
+}
+
+/* Header */
+header {
+    background: #000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    opacity: 0;
+    transform: translateY(-60px);
+    animation: slideDown 1s ease forwards;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: #fff;
+    letter-spacing: 2px;
+    animation: glow 2s infinite alternate;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 2px;
+    background: #ff3c78;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #ff3c78;
+}
+
+nav ul li a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Keyframes */
+@keyframes slideDown {
+    from {
+        transform: translateY(-60px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px #ff3c78, 0 0 15px #ff3c78;
+    }
+
+    to {
+        text-shadow: 0 0 15px #ff3c78, 0 0 25px #ff3c78;
+    }
+}
+
+.ripple-btn {
+    position: relative;
+    overflow: hidden;
+    padding: 15px 40px;
+    font-size: 18px;
+    color: #fff;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    outline: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ripple-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+}
+
+.ripple-btn:active::after {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    animation: ripple 0.6s ease-out forwards;
+}
+
+@keyframes ripple {
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Effect Style */
+
+
+/* One  */
+main {
+    margin-top: 1px;
+    background: #ffffff;
+}
+
+.grid-for-effects {
+    margin-top: 70px;
+    display: flex;
+    gap: 50px;
+    padding: 20px 20px 20px 20px;
+    background-color: rgb(43, 43, 43);
+}
+
+.effect-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 50px;
+}
+
+.option-btn {
+    margin-top: 5px;
+    height: 35px;
+    width: 110px;
+    border-radius: 5px;
+    font-size: 14px;
+    color: #02044e;
+    box-shadow: 3px 0px 7px wheat;
+    cursor: pointer;
+}
+
+.option-btn:active {
+    box-shadow: none;
+}
+
+/* List of effect menu */
+
+.hero-menu {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    /* hidden initially */
+    width: 250px;
+    height: 100%;
+    background: #000;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 60px 20px;
+    transition: left 0.5s ease;
+    box-shadow: 3px 0 10px rgba(0, 0, 0, 0.6);
+    z-index: 10001;
+    gap: 90px;
+}
+
+.header-menu {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    /* hidden initially */
+    width: 250px;
+    height: 100%;
+    background: #000;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 60px 20px;
+    transition: left 0.5s ease;
+    box-shadow: 3px 0 10px rgba(0, 0, 0, 0.6);
+    z-index: 10001;
+    gap: 90px;
+}
+
+.footer-menu {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    /* hidden initially */
+    width: 250px;
+    height: 100%;
+    background: #000;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 60px 20px;
+    transition: left 0.5s ease;
+    box-shadow: 3px 0 10px rgba(0, 0, 0, 0.6);
+    z-index: 10001;
+    gap: 90px;
+}
+
+.open {
+    left: 0px;
+}
+
+input[type="color"] {
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.item {
+    /* position: fixed; */
+    top: 20px;
+    left: 20px;
+    /* z-index: 1001; */
+    background: #252546;
+    border: none;
+    padding: 12px 16px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 6px;
+    transition: background 0.3s;
+}
+
+.one-data {
+    display: none;
+    gap: 40px;
+    padding: 20px 20px 20px 20px;
+    /* top: 0px; */
+    width: 100%;
+    margin-top: 162px;
+    position: absolute;
+}
+
+.nav-container-for-one-data {
+    margin-left: 600px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    list-style: none;
+    gap: 70px;
+}
+
+.nav-container-for-one-data li a {
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+}
+
+.logo {
+    color: white;
+    font-size: 40px;
+}
+
+.hero {
+    margin-top: 70px;
+    height: 500px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at top, #00fff2, transparent 70%);
+    animation: fadeIn 1s ease-in;
+}
+
+.hero-content h1 {
+    font-size: 2.8em;
+    line-height: 1.3;
+}
+
+.hero-content span {
+    color: #00fff2;
+}
+
+.hero-content p {
+    margin: 15px 0;
+    font-size: 1.1em;
+    color: #ccc;
+}
+
+
+
+/* footer */
+
+.site-footer {
+    display: none;
+    padding: 30px 0;
+    background: transparent;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    margin-top: 40px;
+    margin-top: 2px;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 180px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo-for-link {
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+.btn {
+    background: #00fff2;
+    color: #000;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    background: #fff;
+}
+
+/* contact */
+.con-bg {
+    display: none;
+    background: #111220;
+    border-radius: 12px;
+}
+
+.contact-form {
+    max-width: 760px;
+    margin: 20px auto;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.02);
+    color: #e6eef6;
+}
+
+/* .hover-text {
+    color: lime;
+    animation: slideUp 0.5s forwards; */
+/* } */
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+
+
+/* Effect style two  */
+/*========== List of effect menu for <--two--->====== */
+
+.forms-menu {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    /* hidden initially */
+    width: 250px;
+    height: 100%;
+    background: #000;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 60px 20px;
+    transition: left 0.5s ease;
+    box-shadow: 3px 0 10px rgba(0, 0, 0, 0.6);
+    z-index: 10001;
+    gap: 90px;
+}
