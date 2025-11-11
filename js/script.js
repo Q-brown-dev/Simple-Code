@@ -85,4 +85,8 @@ formOption.addEventListener("click", () => {
     formMenu.classList.toggle("open")
 });
 
-
+const  itemOneForm = document.querySelector(".item-one-forms");
+const formdataOne  = document.querySelector(".contact-data");
+itemOneForm.addEventListener("click", () => {
+    mainOutput2.textContent = formdataOne.style.display = "flex";
+});
