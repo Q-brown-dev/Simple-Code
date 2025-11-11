@@ -427,7 +427,10 @@ input[type="color"] {
 
 /* Effect style two  */
 /*========== List of effect menu for <--two--->====== */
-
+.double {
+    display: grid;
+    grid-template-columns: 1fr;
+}
 .forms-menu {
     position: fixed;
     top: 0;
